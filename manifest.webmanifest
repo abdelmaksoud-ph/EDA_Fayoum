@@ -18,6 +18,6 @@
   ],
   "screenshots": [
     { "src": "screenshot-wide.png", "sizes": "800x592", "type": "image/png", "form_factor": "wide", "label": "لوحة المؤشرات والرسوم البيانية" },
-    { "src": "screenshot-mobile.png", "sizes": "312x592", "type": "image/png", "label": "الوارد والصادر على الموبايل" }
+    { "src": "screenshot-mobile.png", "sizes": "344x592", "type": "image/png", "label": "الوارد والصادر على الموبايل" }
   ]
 }

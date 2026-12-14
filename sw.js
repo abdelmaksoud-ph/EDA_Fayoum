@@ -5,7 +5,7 @@
    Guarded so the file is harmless if ever loaded outside a browser
    service-worker context. */
 if (typeof self !== 'undefined' && typeof self.addEventListener === 'function') {
-  var CACHE = 'eda-fayoum-shell-v2';
+  var CACHE = 'eda-fayoum-shell-v3';
   var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
   self.addEventListener('install', function (e) {
