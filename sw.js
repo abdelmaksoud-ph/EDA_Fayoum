@@ -1,4 +1,5 @@
 /* EDA Fayoum wrapper service worker.
+   © 2026 Egyptian Drug Authority | Fayoum Branch — Mostafa S. Abd El-Maksoud — All rights reserved. */
    Caches only this wrapper shell (HTML/manifest/icons). The Apps Script
    application itself is always fetched live from Google (cross-origin
    requests are passed through untouched).

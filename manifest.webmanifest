@@ -2,6 +2,7 @@
   "name": "نظام الصادر والوارد - EDA الفيوم",
   "short_name": "EDA الفيوم",
   "description": "نظام الصادر والوارد - هيئة الدواء المصرية فرع الفيوم",
+  "author": "Mostafa S. Abd El-Maksoud",
   "lang": "ar",
   "dir": "rtl",
   "start_url": ".",
