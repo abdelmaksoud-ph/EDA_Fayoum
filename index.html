@@ -31,7 +31,8 @@
   html,body{margin:0;padding:0;height:100%;background:#0F1E3D}
   iframe{border:0;width:100%;height:100vh;height:100dvh;display:block}
   /* Entrance screen (shown instantly while the app iframe loads; min 5s; not tap-dismissable) */
-  #entrance{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#0F1E3D 0%,#1B2A4A 45%,#2A6DAE 100%);overflow:hidden;transition:opacity .6s ease;cursor:pointer;font-family:'Cairo',Tahoma,Arial,sans-serif}
+  #entrance{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#0F1E3D 0%,#1B2A4A 45%,#2A6DAE 100%);overflow:hidden;transition:opacity .6s ease;cursor:default;font-family:'Cairo',Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+  #entrance *{-webkit-tap-highlight-color:transparent}
   #entrance.hide{opacity:0;pointer-events:none}
   .ent-watermark{position:absolute;width:min(88vw,520px);opacity:.08;top:50%;left:50%;transform:translate(-50%,-50%);animation:entZoom 2.4s ease-out both;pointer-events:none}
   .ent-inner{position:relative;text-align:center;padding:0 20px}
@@ -39,8 +40,9 @@
   .ent-title{color:#fff;font-size:32px;font-weight:900;margin-top:18px;animation:entUp .8s .35s ease both}
   .ent-sub{color:#E8C778;font-size:12px;font-weight:700;letter-spacing:3px;margin-top:6px;animation:entUp .8s .55s ease both}
   .ent-powered{position:absolute;bottom:34px;text-align:center;animation:entUp .8s 1s ease both}
-  .ent-powered .p1{color:rgba(255,255,255,.75);font-size:12px;letter-spacing:2px}
-  .ent-powered .p2{color:#fff;font-size:17px;font-weight:900;margin-top:4px}
+  .ent-powered .p1{color:rgba(255,255,255,.55);font-size:9.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase}
+  .ent-powered .p2{font-size:14px;font-weight:700;letter-spacing:.6px;margin-top:5px;background:linear-gradient(110deg,#B88A44,#E8C778 35%,#FFF6D8 50%,#D4AF37 65%,#B88A44);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:entShine 3.2s linear infinite}
+  @keyframes entShine{to{background-position:200% center}}
   @keyframes entIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
   @keyframes entUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
   @keyframes entZoom{from{transform:translate(-50%,-50%) scale(1.15)}to{transform:translate(-50%,-50%) scale(1)}}
@@ -77,6 +79,8 @@
   window.addEventListener('message', function (e) {
     if (e.data === 'eda-app-ready') { entReady = true; entMaybeHide(); }
   });
+  /* Tapping the entrance must not dismiss or flicker it — swallow the click. */
+  if (ent) ent.addEventListener('click', function (e) { e.preventDefault(); });
   /* Fallback ready signal: iframe document finished loading. */
   if (frame) frame.addEventListener('load', function () { entReady = true; entMaybeHide(); });
   setInterval(entMaybeHide, 200);
