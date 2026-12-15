@@ -1,12 +1,12 @@
 /* EDA Fayoum wrapper service worker.
-   © 2026 Egyptian Drug Authority | Fayoum Branch — Mostafa S. Abd El-Maksoud — All rights reserved. */
+   © 2026 Egyptian Drug Authority | Fayoum Branch — Mostafa S. Abd El-Maksoud — All rights reserved.
    Caches only this wrapper shell (HTML/manifest/icons). The Apps Script
    application itself is always fetched live from Google (cross-origin
    requests are passed through untouched).
    Guarded so the file is harmless if ever loaded outside a browser
    service-worker context. */
 if (typeof self !== 'undefined' && typeof self.addEventListener === 'function') {
-  var CACHE = 'eda-fayoum-shell-v3';
+  var CACHE = 'eda-fayoum-shell-v4';
   var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
   self.addEventListener('install', function (e) {
@@ -32,7 +32,7 @@ if (typeof self !== 'undefined' && typeof self.addEventListener === 'function') 
 
     if (e.request.mode === 'navigate') {
       e.respondWith(
-        fetch(e.request).catch(function () { return caches.match('./index.html'); })
+        fetch(e.request, { cache: 'no-cache' }).catch(function () { return caches.match('./index.html'); })
       );
       return;
     }

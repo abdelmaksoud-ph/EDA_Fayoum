@@ -30,7 +30,7 @@
 <style>
   html,body{margin:0;padding:0;height:100%;background:#0F1E3D}
   iframe{border:0;width:100%;height:100vh;height:100dvh;display:block}
-  /* Entrance screen (shown instantly while the app iframe loads; min 5s, tap to skip) */
+  /* Entrance screen (shown instantly while the app iframe loads; min 5s; not tap-dismissable) */
   #entrance{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#0F1E3D 0%,#1B2A4A 45%,#2A6DAE 100%);overflow:hidden;transition:opacity .6s ease;cursor:pointer;font-family:'Cairo',Tahoma,Arial,sans-serif}
   #entrance.hide{opacity:0;pointer-events:none}
   .ent-watermark{position:absolute;width:min(88vw,520px);opacity:.08;top:50%;left:50%;transform:translate(-50%,-50%);animation:entZoom 2.4s ease-out both;pointer-events:none}
@@ -41,7 +41,6 @@
   .ent-powered{position:absolute;bottom:34px;text-align:center;animation:entUp .8s 1s ease both}
   .ent-powered .p1{color:rgba(255,255,255,.75);font-size:12px;letter-spacing:2px}
   .ent-powered .p2{color:#fff;font-size:17px;font-weight:900;margin-top:4px}
-  .ent-skip{position:absolute;bottom:100px;color:rgba(255,255,255,.65);font-size:12px;font-weight:700;animation:entUp .8s 1.4s ease both}
   @keyframes entIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
   @keyframes entUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
   @keyframes entZoom{from{transform:translate(-50%,-50%) scale(1.15)}to{transform:translate(-50%,-50%) scale(1)}}
@@ -56,13 +55,12 @@
     <div class="ent-title">نظام الصادر والوارد</div>
     <div class="ent-sub">EDA FAYOUM BRANCH</div>
   </div>
-  <div class="ent-skip">اضغط في أي مكان للتخطي</div>
   <div class="ent-powered"><div class="p1">Powered By</div><div class="p2">Mostafa S. Abd El-Maksoud</div></div>
 </div>
 <iframe src="https://script.google.com/macros/s/AKfycby9XIonFWtr0I-ct69aBR10irQB-9r-k03PQjqHHbGqoaQqPwhGUyOOfsBBraiyoEuo/exec" allowfullscreen title="نظام الصادر والوارد - EDA الفيوم"></iframe>
 <script>
 (function () {
-  var entStart = Date.now(), entReady = false, entSkip = false;
+  var entStart = Date.now(), entReady = false;
   var ent = document.getElementById('entrance');
   var frame = document.querySelector('iframe');
   function entHide() {
@@ -71,11 +69,19 @@
     setTimeout(function () { ent.style.display = 'none'; }, 650);
   }
   function entMaybeHide() {
-    if (entReady && (entSkip || Date.now() - entStart >= 5000)) entHide();
+    /* Minimum 5 seconds on screen, and only once the app inside is truly ready.
+       Tapping the entrance never dismisses it. */
+    if (entReady && Date.now() - entStart >= 5000) entHide();
   }
+  /* Primary ready signal: the app posts this right after boot. */
+  window.addEventListener('message', function (e) {
+    if (e.data === 'eda-app-ready') { entReady = true; entMaybeHide(); }
+  });
+  /* Fallback ready signal: iframe document finished loading. */
   if (frame) frame.addEventListener('load', function () { entReady = true; entMaybeHide(); });
-  if (ent) ent.addEventListener('click', function () { entSkip = true; entMaybeHide(); });
   setInterval(entMaybeHide, 200);
+  /* Hard cap: never trap the user behind the entrance. */
+  setTimeout(entHide, 12000);
 })();
 </script>
 <script>
