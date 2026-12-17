@@ -67,7 +67,6 @@
 (function () {
   var entStart = Date.now(), entReady = false;
   var ent = document.getElementById('entrance');
-  var frame = document.querySelector('iframe');
   function entHide() {
     if (!ent || ent.classList.contains('hide')) return;
     ent.classList.add('hide');
@@ -78,14 +77,14 @@
        Tapping the entrance never dismisses it. */
     if (entReady && Date.now() - entStart >= 5000) entHide();
   }
-  /* Primary ready signal: the app posts this right after boot. */
+  /* Ready signal: the app posts this only once its session is resolved
+     (logged-in shell or login form) — never on mere iframe load, which fires
+     far too early and would flash the login form behind the entrance. */
   window.addEventListener('message', function (e) {
     if (e.data === 'eda-app-ready') { entReady = true; entMaybeHide(); }
   });
   /* Tapping the entrance must not dismiss or flicker it — swallow the click. */
   if (ent) ent.addEventListener('click', function (e) { e.preventDefault(); });
-  /* Fallback ready signal: iframe document finished loading. */
-  if (frame) frame.addEventListener('load', function () { entReady = true; entMaybeHide(); });
   setInterval(entMaybeHide, 200);
   /* Hard cap: never trap the user behind the entrance. */
   setTimeout(entHide, 12000);
